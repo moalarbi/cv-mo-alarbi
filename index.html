@@ -12,62 +12,51 @@
 </head>
 <body>
   <div class="page-shell">
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
-
     <main class="hero-wrap">
-      <section class="identity-card" aria-label="بطاقة الهوية الشخصية">
-        <div class="avatar-stack">
-          <div class="avatar-backdrop"></div>
-
+      <div class="profile-container">
+        <!-- Avatar Section with Overlap -->
+        <div class="avatar-wrapper">
           <div class="avatar-frame">
-            <img src="assets/profile.jpg" alt="صورة محمد العربي" class="avatar-image" />
+            <img src="assets/profile.jpg" alt="محمد العربي" class="avatar-image" />
           </div>
-
-          <span class="verified-badge" aria-label="Verified">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Verified Badge -->
+          <div class="verified-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-          </span>
-
-          <div class="avatar-blur-mask"></div>
+          </div>
+          <!-- Overlap Blur Mask -->
+          <div class="overlap-blur"></div>
         </div>
 
-        <div class="card-surface">
-          <div class="badge-row">
-            <span class="availability-pill">
-              <span class="dot"></span>
-              متاح للعمل
-            </span>
-          </div>
+        <!-- Main Profile Card -->
+        <section class="profile-card">
+          <div class="card-content">
+            <!-- Availability Pill -->
+            <div class="status-row">
+              <span class="availability-pill">
+                <span class="status-dot"></span>
+                متاح للعمل
+              </span>
+            </div>
 
-          <div class="headline-group">
-            <h1>محمد العربي</h1>
-            <p class="role">Digital Marketing &amp; Creative Director</p>
-            <p class="summary">قائد تسويق رقمي بخبرة +12 عام في بناء استراتيجيات نمو العلامات التجارية والتجارة الإلكترونية وتحويل الأفكار إلى نتائج قابلة للقياس.</p>
-          </div>
+            <!-- Personal Info -->
+            <div class="info-group">
+              <h1 class="name">محمد العربي</h1>
+              <p class="role-en">Digital Marketing & Creative Director</p>
+              <p class="description">
+                قائد تسويق رقمي بخبرة +12 عام في بناء استراتيجيات نمو العلامات التجارية والتجارة الإلكترونية وتحويل الأفكار إلى نتائج ملموسة.
+              </p>
+            </div>
 
-          <div class="details-grid">
-            <article class="info-box">
-              <span class="label">الخبرة</span>
-              <strong>+12 سنة</strong>
-            </article>
-            <article class="info-box">
-              <span class="label">التركيز</span>
-              <strong>Growth &amp; E-commerce</strong>
-            </article>
-            <article class="info-box">
-              <span class="label">التخصص</span>
-              <strong>Brand &amp; Creative Strategy</strong>
-            </article>
+            <!-- Action Buttons -->
+            <div class="actions-group">
+              <a href="mailto:kokymedo1992@gmail.com" class="btn btn-primary">تواصل معي</a>
+              <a href="#" class="btn btn-secondary">تحميل السيرة PDF</a>
+            </div>
           </div>
-
-          <div class="actions-row">
-            <a class="btn btn-primary" href="mailto:kokymedo1992@gmail.com">تواصل معي</a>
-            <a class="btn btn-secondary" href="#" onclick="alert('استبدل هذا الرابط بملف PDF النهائي داخل المستودع.'); return false;">تحميل السيرة PDF</a>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   </div>
 </body>
