@@ -1,0 +1,357 @@
+:root {
+  --bg: #eef1f4;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --border: rgba(15, 23, 42, 0.08);
+  --text: #09132c;
+  --muted: #667085;
+  --primary: #081632;
+  --success: #22c55e;
+  --shadow-lg: 0 20px 60px rgba(15, 23, 42, 0.10);
+  --shadow-sm: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #f5f6f8 0%, #eef2f5 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+  z-index: -1;
+}
+
+.orb-1 {
+  inline-size: 320px;
+  block-size: 320px;
+  background: rgba(96, 165, 250, 0.24);
+  top: 60px;
+  inset-inline-start: -80px;
+}
+
+.orb-2 {
+  inline-size: 260px;
+  block-size: 260px;
+  background: rgba(15, 23, 42, 0.10);
+  bottom: 40px;
+  inset-inline-end: -60px;
+}
+
+.hero-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px;
+}
+
+.identity-card {
+  position: relative;
+  inline-size: min(100%, 780px);
+  padding-top: 220px;
+}
+
+.avatar-stack {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  inline-size: 260px;
+  block-size: 260px;
+  z-index: 3;
+}
+
+.avatar-backdrop {
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  background: #dce7f5;
+  z-index: 0;
+}
+
+.avatar-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background: #cfdceb;
+  z-index: 1;
+}
+
+.avatar-image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.verified-badge {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  background: var(--success);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 25px rgba(34, 197, 94, 0.25);
+  z-index: 4;
+}
+
+.verified-badge svg {
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+.avatar-blur-mask {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -14px;
+  inline-size: 180px;
+  block-size: 82px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  mask-image: linear-gradient(to bottom, rgba(255,255,255,0.96), rgba(255,255,255,0));
+  -webkit-mask-image: linear-gradient(to bottom, rgba(255,255,255,0.96), rgba(255,255,255,0));
+  z-index: 5;
+  pointer-events: none;
+}
+
+.card-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 36px;
+  box-shadow: var(--shadow-lg);
+  padding: 44px 34px 34px;
+  text-align: center;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.badge-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.availability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-strong);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  color: #243b63;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+}
+
+.dot {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: var(--success);
+  flex: 0 0 auto;
+}
+
+.headline-group h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.role {
+  margin: 14px 0 0;
+  font-size: clamp(1.2rem, 3vw, 2.1rem);
+  color: #505d72;
+}
+
+.summary {
+  max-width: 640px;
+  margin: 22px auto 0;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.info-box {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  border-radius: 22px;
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.info-box .label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.info-box strong {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 220px;
+  min-block-size: 60px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 14px 28px rgba(8, 22, 50, 0.18);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 18px 35px rgba(8, 22, 50, 0.24);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.78);
+  color: var(--text);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+}
+
+@media (max-width: 860px) {
+  .identity-card {
+    padding-top: 200px;
+  }
+
+  .avatar-stack {
+    inline-size: 230px;
+    block-size: 230px;
+  }
+
+  .avatar-blur-mask {
+    inline-size: 160px;
+    block-size: 72px;
+  }
+
+  .card-surface {
+    padding: 40px 24px 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-wrap {
+    padding: 30px 14px;
+  }
+
+  .identity-card {
+    padding-top: 170px;
+  }
+
+  .avatar-stack {
+    inline-size: 190px;
+    block-size: 190px;
+  }
+
+  .verified-badge {
+    top: 18px;
+    left: 2px;
+    inline-size: 48px;
+    block-size: 48px;
+  }
+
+  .verified-badge svg {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+
+  .avatar-blur-mask {
+    inline-size: 128px;
+    block-size: 58px;
+    bottom: -10px;
+  }
+
+  .card-surface {
+    border-radius: 28px;
+    padding: 34px 18px 22px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .actions-row {
+    flex-direction: column;
+  }
+}
