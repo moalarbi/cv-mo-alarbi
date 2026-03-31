@@ -11,45 +11,47 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="page-shell">
-    <main class="hero-wrap">
-      <div class="profile-wrapper">
-        <!-- Avatar with Real Blur Effect -->
-        <div class="avatar-container">
-          <img src="assets/profile.jpg" alt="محمد العربي" class="avatar-image" />
-          <!-- Verified Badge -->
-          <div class="verified-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </div>
+  <div class="page-container">
+    <main class="card-wrapper">
+      <!-- Background Circle -->
+      <div class="bg-circle"></div>
+
+      <!-- Avatar Image -->
+      <div class="avatar-section">
+        <img src="assets/profile.jpg" alt="محمد العربي" class="avatar-img" />
+        
+        <!-- Verified Badge -->
+        <div class="verified-badge">
+          <svg viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Glassmorphism Card Overlay -->
+      <div class="card-content">
+        <!-- Name and Role -->
+        <div class="profile-info">
+          <h1 class="name">محمد العربي</h1>
+          <p class="role">Digital Marketing & Creative Director</p>
         </div>
 
-        <!-- Profile Card -->
-        <section class="profile-card">
-          <!-- Status Badge -->
-          <div class="status-row">
-            <span class="availability-pill">
-              <span class="status-dot"></span>
-              متاح للعمل
-            </span>
-          </div>
+        <!-- Description -->
+        <p class="description">
+          قائد تسويق رقمي بخبرة +12 عام في بناء استراتيجيات نمو العلامات التجارية والتجارة الإلكترونية.
+        </p>
 
-          <!-- Personal Info -->
-          <div class="info-section">
-            <h1 class="name">محمد العربي</h1>
-            <p class="role">Digital Marketing & Creative Director</p>
-            <p class="description">
-              قائد تسويق رقمي بخبرة +12 عام في بناء استراتيجيات نمو العلامات التجارية والتجارة الإلكترونية وتحويل الأفكار إلى نتائج ملموسة.
-            </p>
-          </div>
+        <!-- Availability Status -->
+        <div class="status-section">
+          <span class="status-label">متاح للعمل</span>
+          <span class="status-dot"></span>
+        </div>
 
-          <!-- Action Buttons -->
-          <div class="actions-group">
-            <a href="mailto:kokymedo1992@gmail.com" class="btn btn-primary">تواصل معي</a>
-            <a href="#" class="btn btn-secondary">تحميل السيرة PDF</a>
-          </div>
-        </section>
+        <!-- Action Buttons -->
+        <div class="actions">
+          <a href="mailto:kokymedo1992@gmail.com" class="btn btn-primary">تواصل معي</a>
+          <a href="#" class="btn btn-secondary">تحميل السيرة</a>
+        </div>
       </div>
     </main>
   </div>
