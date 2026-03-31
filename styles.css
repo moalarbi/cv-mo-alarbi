@@ -1,12 +1,12 @@
 :root {
   --bg-page: #f0f2f5;
-  --card-bg: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.85);
   --text-main: #1a1a1a;
   --text-sub: #666666;
   --accent-green: #22c55e;
   --btn-primary: #000000;
   --btn-secondary: #f3f4f6;
-  --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.05);
   --border-card: rgba(0, 0, 0, 0.03);
 }
 
@@ -29,33 +29,31 @@ body {
 
 .page-shell {
   width: 100%;
-  max-width: 420px; /* Compact card width */
+  max-width: 520px;
 }
 
-.profile-container {
+.hero-wrap {
+  width: 100%;
+}
+
+.profile-wrapper {
   position: relative;
   width: 100%;
-  padding-top: 70px; /* Space for the overlapping image */
 }
 
-/* Avatar Section - The Key Visual */
-.avatar-wrapper {
+/* Avatar Container with Real Blur Effect */
+.avatar-container {
   position: absolute;
-  top: 0;
+  top: -70px;
   left: 50%;
   transform: translateX(-50%);
-  width: 140px;
-  height: 140px;
-  z-index: 20;
-}
-
-.avatar-frame {
-  width: 100%;
-  height: 100%;
+  width: 150px;
+  height: 150px;
   border-radius: 50%;
   overflow: hidden;
   background: #fff;
-  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  z-index: 20;
 }
 
 .avatar-image {
@@ -65,61 +63,79 @@ body {
   object-position: center 20%;
 }
 
+/* Real Blur Effect on Lower Portion of Image */
+.avatar-container::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  
+  background: rgba(255, 255, 255, 0.15);
+  
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 1)
+  );
+  
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 1)
+  );
+  
+  pointer-events: none;
+  z-index: 25;
+}
+
 /* Verified Badge */
 .verified-badge {
   position: absolute;
-  top: 12px;
-  left: 4px;
-  width: 28px;
-  height: 28px;
+  top: 10px;
+  left: 0;
+  width: 32px;
+  height: 32px;
   background-color: var(--accent-green);
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
   border: 2px solid #fff;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
   z-index: 30;
 }
 
 .verified-badge svg {
-  width: 14px;
-  height: 14px;
-}
-
-/* Frosted Blur Overlap Effect */
-.overlap-blur-layer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 35px; /* The overlap area inside the card */
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  z-index: 25;
-  pointer-events: none;
-  /* Mask to make the blur fade out at the top of the overlap */
-  mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
-  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+  width: 16px;
+  height: 16px;
 }
 
 /* Profile Card */
 .profile-card {
-  background-color: var(--card-bg);
-  border-radius: 32px;
-  padding: 85px 24px 32px; /* Top padding accounts for image overlap */
-  box-shadow: var(--shadow-card);
-  text-align: center;
-  border: 1px solid var(--border-card);
   position: relative;
-  z-index: 10;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 28px;
+  padding: 80px 24px 24px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-card);
+  text-align: center;
+  margin-top: 0;
 }
 
+/* Status Row */
 .status-row {
   display: flex;
   justify-content: center;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .availability-pill {
@@ -142,17 +158,18 @@ body {
   border-radius: 50%;
 }
 
-.info-group .name {
+/* Info Section */
+.info-section .name {
   font-size: 24px;
   font-weight: 800;
   color: var(--text-main);
   margin-bottom: 2px;
 }
 
-.role-en {
+.role {
   font-size: 14px;
   color: var(--text-sub);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   font-weight: 500;
 }
 
@@ -161,7 +178,7 @@ body {
   line-height: 1.5;
   color: var(--text-sub);
   max-width: 280px;
-  margin: 0 auto 28px;
+  margin: 0 auto 24px;
 }
 
 /* Actions */
@@ -202,16 +219,19 @@ body {
   background-color: #e5e7eb;
 }
 
-/* Responsive Adjustments */
-@media (max-width: 400px) {
+/* Responsive */
+@media (max-width: 480px) {
   .page-shell {
     max-width: 100%;
   }
+  
   .profile-card {
-    padding: 80px 20px 28px;
+    padding: 75px 18px 20px;
   }
-  .avatar-wrapper {
+  
+  .avatar-container {
     width: 130px;
     height: 130px;
+    top: -65px;
   }
 }
